@@ -1,0 +1,15 @@
+attendance,study_hours,internal_marks,assignments_submitted,activities_participation,label
+95,4.5,85,5,1,Pass
+88,3.0,72,4,1,Pass
+60,1.5,45,2,0,Fail
+70,2.0,55,3,0,Fail
+80,3.5,68,4,1,Pass
+50,1.0,30,1,0,Fail
+92,5.0,90,6,1,Pass
+85,2.5,60,3,1,Pass
+40,0.5,20,0,0,Fail
+75,3.0,65,3,1,Pass
+68,2.0,50,2,0,Fail
+98,6.0,95,6,1,Pass
+82,3.8,70,4,0,Pass
+58,1.2,40,2,0,Fail

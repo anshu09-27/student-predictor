@@ -1,0 +1,117 @@
+/* Background Gradient */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Poppins, sans-serif;
+    background: linear-gradient(135deg, #4b3aff, #ff5f99);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glass Container */
+.container {
+    width: 380px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Form Title */
+.container h2 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Input Fields */
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 94%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* Predict Button */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #ffcd4b;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #ffbb00;
+}
+
+/* Result Box */
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    font-size: 17px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Pass & Fail Colors */
+.pass {
+    background: #2ecc71;
+}
+
+.fail {
+    background: #e74c3c;
+}
+
+/* Slide + Fade Animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate {
+    animation: slideIn 0.4s ease-out forwards;
+}
+
+/* Smooth fade container */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.93); }
+    to { opacity: 1; transform: scale(1); }
+}

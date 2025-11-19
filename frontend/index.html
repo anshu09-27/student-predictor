@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <h2>🎓 Student Performance Predictor</h2>
+    <p class="subtitle">Enter student details to predict result</p>
+
+    <form id="predictForm">
+
+        <div class="field">
+            <label>Attendance (%)</label>
+            <input type="number" id="attendance" required>
+        </div>
+
+        <div class="field">
+            <label>Study Hours Per Day</label>
+            <input type="number" id="study_hours" required>
+        </div>
+
+        <div class="field">
+            <label>Internal Marks</label>
+            <input type="number" id="internal_marks" required>
+        </div>
+
+        <div class="field">
+            <label>Assignments Submitted</label>
+            <input type="number" id="assignments_submitted" required>
+        </div>
+
+        <div class="field">
+            <label>Activities Participation (0/1)</label>
+            <input type="number" id="activities_participation" required>
+        </div>
+
+        <button type="submit" class="btn">Predict Result</button>
+    </form>
+
+    <div id="result" class="hidden"></div>
+
+</div>
+
+
+<script>
+document.getElementById("predictForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    let data = {
+        attendance: parseFloat(document.getElementById("attendance").value),
+        study_hours: parseFloat(document.getElementById("study_hours").value),
+        internal_marks: parseFloat(document.getElementById("internal_marks").value),
+        assignments_submitted: parseInt(document.getElementById("assignments_submitted").value),
+        activities_participation: parseInt(document.getElementById("activities_participation").value)
+    };
+
+    let response = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+
+    let result = await response.json();
+    let box = document.getElementById("result");
+
+    box.classList.remove("hidden", "pass", "fail", "animate");
+
+    // Restart animation
+    void box.offsetWidth;
+
+    if (result.prediction.toLowerCase() === "pass") {
+        box.classList.add("pass");
+    } else {
+        box.classList.add("fail");
+    }
+
+    box.classList.add("animate");
+
+    box.innerHTML = `
+        <b>Prediction:</b> ${result.prediction} <br>
+        <b>Confidence:</b> ${result.confidence}%
+    `;
+});
+</script>
+
+</body>
+</html>
